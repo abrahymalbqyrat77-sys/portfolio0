@@ -83,8 +83,10 @@ form.onsubmit = function (e) {
     valid = false;
   }
   if (valid) {
-    let whatsAppMsg = `Name: ${inputName.value}%0AEmail: ${inputEmail.value}%0AMessage: ${inputMessage.value}`;
-    let whatsAppUrl = `https://wa.me/201223828067?text=${whatsAppMsg}`;
+    let whatsAppMsg = encodeURIComponent(
+      `Name: ${inputName.value.trim()}\nEmail: ${inputEmail.value.trim()}\nMessage: ${inputMessage.value.trim()}`
+    );
+    let whatsAppUrl = `https://wa.me/963936078549?text=${whatsAppMsg}`;
     window.open(whatsAppUrl, "_blank");
   }
 };
